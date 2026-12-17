@@ -1,0 +1,22 @@
+{
+  "name": "poidh-sw",
+  "version": "1.0.0",
+  "description": "",
+  "main": "index.js",
+  "scripts": {
+    "test": "echo \"Error: no test specified\" && exit 1"
+  },
+  "repository": {
+    "type": "git",
+    "url": "git+https://github.com/andryaoe/Poidh-SW.git"
+  },
+  "keywords": [],
+  "type": "module",
+  "bugs": {
+    "url": "https://github.com/andryaoe/Poidh-SW/issues"
+  },
+  "homepage": "https://github.com/andryaoe/Poidh-SW#readme",
+  "dependencies": {
+    "viem": "^2.58.14"
+  }
+}
