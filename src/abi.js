@@ -1,0 +1,23 @@
+export const ABI = [
+  { type: "function", name: "createSoloBounty", stateMutability: "payable",
+    inputs: [{ name: "name", type: "string" }, { name: "description", type: "string" }], outputs: [] },
+  { type: "function", name: "createOpenBounty", stateMutability: "payable",
+    inputs: [{ name: "name", type: "string" }, { name: "description", type: "string" }], outputs: [] },
+  { type: "function", name: "acceptClaim", stateMutability: "nonpayable",
+    inputs: [{ name: "bountyId", type: "uint256" }, { name: "claimId", type: "uint256" }], outputs: [] },
+  { type: "function", name: "submitClaimForVote", stateMutability: "nonpayable",
+    inputs: [{ name: "bountyId", type: "uint256" }, { name: "claimId", type: "uint256" }], outputs: [] },
+  { type: "function", name: "resolveVote", stateMutability: "nonpayable",
+    inputs: [{ name: "bountyId", type: "uint256" }], outputs: [] },
+  { type: "function", name: "getClaimsByBountyId", stateMutability: "view",
+    inputs: [{ name: "bountyId", type: "uint256" }, { name: "offset", type: "uint256" }],
+    outputs: [{ name: "", type: "tuple[]", components: [
+      { name: "id", type: "uint256" }, { name: "issuer", type: "address" },
+      { name: "bountyId", type: "uint256" }, { name: "claimant", type: "address" },
+      { name: "name", type: "string" }, { name: "description", type: "string" },
+      { name: "createdAt", type: "uint256" }, { name: "accepted", type: "bool" } ] }] },
+  { type: "function", name: "everHadExternalContributor", stateMutability: "view",
+    inputs: [{ name: "bountyId", type: "uint256" }], outputs: [{ name: "", type: "bool" }] },
+  { type: "function", name: "MIN_BOUNTY_AMOUNT", stateMutability: "view", inputs: [], outputs: [{ name: "", type: "uint256" }] },
+  { type: "function", name: "poidhNft", stateMutability: "view", inputs: [], outputs: [{ name: "", type: "address" }] },
+];

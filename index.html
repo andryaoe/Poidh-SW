@@ -9,15 +9,35 @@
 <meta name="twitter:card" content="summary_large_image">
 <style>
 body{font-family:system-ui;background:#0b0f14;color:#e8eef5;max-width:560px;margin:0 auto;padding:16px}
-input,button{width:100%;padding:12px;margin:6px 0;border-radius:10px;border:1px solid #2a3542;background:#141b24;color:#e8eef5;font-size:16px}
+input,textarea,select,button{width:100%;box-sizing:border-box;padding:12px;margin:6px 0;border-radius:10px;border:1px solid #2a3542;background:#141b24;color:#e8eef5;font-size:16px;font-family:inherit}
 button{background:#3b82f6;border:0;font-weight:600}
-pre{background:#141b24;padding:10px;border-radius:10px;overflow:auto;white-space:pre-wrap}
+button.alt{background:#1f2a37}
+pre{background:#141b24;padding:10px;border-radius:10px;overflow:auto;white-space:pre-wrap;word-break:break-all}
+.card{background:#141b24;border:1px solid #2a3542;border-radius:12px;padding:10px;margin:8px 0}
+.card button{width:auto;display:inline-block;padding:8px 12px;margin:4px 4px 0 0;font-size:14px}
+h3{margin:18px 0 4px}
+a{color:#8ab4ff}
 </style></head><body>
 <h2>poidh for Smart Wallets</h2>
+<button id="connect">1. Connect wallet</button>
+<button id="verify" class="alt">Verify contract (on-chain)</button>
+
+<h3>2. Create bounty</h3>
 <input id="url" placeholder="Paste poidh draft URL (poidh.xyz/d/...)">
-<button id="load">1. Load draft</button>
-<button id="connect">2. Connect wallet</button>
+<button id="load" class="alt">Load draft</button>
+<input id="name" placeholder="Bounty name">
+<textarea id="desc" rows="4" placeholder="Description"></textarea>
+<input id="amount" placeholder="Amount in ETH (min 0.001)" inputmode="decimal">
+<select id="mode"><option value="solo">Solo (you accept claims)</option><option value="open">Open (others can co-fund, vote)</option></select>
+<button id="create">Fund bounty</button>
+
+<h3>3. Manage bounty</h3>
+<input id="bid" placeholder="Bounty URL or ID (poidh.xyz/base/bounty/...)">
+<button id="claims" class="alt">Load claims</button>
+<div id="list"></div>
+<button id="resolve" class="alt">Resolve vote (open bounty)</button>
+
 <pre id="out">Ready.</pre>
-<p><a href="https://poidh.xyz/base/bounty/ISI_ID" id="bl" style="color:#8ab4ff">poidh bounty</a></p>
+<p><a href="https://poidh.xyz/base/bounty/ISI_ID" id="bl">poidh bounty</a></p>
 <script type="module" src="src/app.js"></script>
 </body></html>
