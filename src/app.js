@@ -5,7 +5,7 @@ import { CHAIN, POIDH, FRONTEND_OFFSET, WC_PROJECT_ID } from "./config.js";
 import { ABI } from "./abi.js";
 
 const $ = (id) => document.getElementById(id);
-const log = (x) => ($("out").textContent = typeof x === "string" ? x : JSON.stringify(x, (k, v) => (typeof v === "bigint" ? v.toString() : v), 2));
+const log = (x) => (setTimeout(() => document.getElementById("out").scrollIntoView({block:"center"}), 50), $("out").textContent = typeof x === "string" ? x : JSON.stringify(x, (k, v) => (typeof v === "bigint" ? v.toString() : v), 2));
 const pub = createPublicClient({ chain: base, transport: http(CHAIN.rpc) });
 const S = { account: null, kind: null };
 window.S = S;
@@ -76,7 +76,7 @@ $("create").onclick = async () => {
   try {
     const name = $("name").value.trim(), desc = $("desc").value.trim();
     if (!name) throw new Error("Nama kosong");
-    const value = parseEther($("amount").value.trim() || "0");
+    const value = parseEther($("amount").value.trim().replace(",", ".") || "0");
     if (value < 1000000000000000n) throw new Error("Minimum 0.001 ETH");
     const fn = $("mode").value === "open" ? "createOpenBounty" : "createSoloBounty";
     const data = encodeFunctionData({ abi: ABI, functionName: fn, args: [name, desc] });
