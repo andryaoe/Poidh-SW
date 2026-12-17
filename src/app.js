@@ -1,7 +1,7 @@
 import { createPublicClient, http, encodeFunctionData, parseEther, toHex, formatEther } from "https://esm.sh/viem@2";
 import { base } from "https://esm.sh/viem@2/chains";
 import { classify, loadDraft } from "./lib.js";
-import { CHAIN, POIDH, FRONTEND_OFFSET } from "./config.js";
+import { CHAIN, POIDH, FRONTEND_OFFSET, WC_PROJECT_ID } from "./config.js";
 import { ABI } from "./abi.js";
 
 const $ = (id) => document.getElementById(id);
@@ -11,7 +11,6 @@ const S = { account: null, kind: null };
 window.S = S;
 
 function needWallet() {
-  if (!window.ethereum) throw new Error("Tidak ada wallet. Buka lewat browser di dalam app wallet.");
 }
 function needAccount() {
   if (!S.account) throw new Error("Connect wallet dulu.");
@@ -19,7 +18,7 @@ function needAccount() {
     throw new Error("Akun ini contract wallet (Safe/4337). PoidhV3 akan revert (ContractsCannotCreateBounties). Gunakan akun 7702 / EOA.");
 }
 async function ensureBase() {
-  try { await ethereum.request({ method: "wallet_switchEthereumChain", params: [{ chainId: CHAIN.hex }] }); }
+  try { await prov().request({ method: "wallet_switchEthereumChain", params: [{ chainId: CHAIN.hex }] }); }
   catch (e) { throw new Error("Pindah ke jaringan Base dulu: " + e.message); }
 }
 async function send(data, value = 0n) {
@@ -29,7 +28,7 @@ async function send(data, value = 0n) {
   // simulasi dulu, supaya revert terlihat sebelum tanda tangan
   await pub.call({ account: S.account, to: POIDH, data, value });
   log("Menunggu tanda tangan di wallet...");
-  const hash = await ethereum.request({ method: "eth_sendTransaction", params: [tx] });
+  const hash = await prov().request({ method: "eth_sendTransaction", params: [tx] });
   log("Tx terkirim: " + hash + "\nMenunggu konfirmasi...");
   const rc = await pub.waitForTransactionReceipt({ hash });
   return { hash, rc };
@@ -44,8 +43,8 @@ const bountyIdFrom = (s) => {
 
 $("connect").onclick = async () => {
   try {
-    needWallet();
-    const [a] = await ethereum.request({ method: "eth_requestAccounts" });
+    await ensureProv();
+    const [a] = await prov().request({ method: "eth_requestAccounts" });
     S.account = a;
     S.kind = classify(await pub.getCode({ address: a }));
     log({ account: a, type: S.kind,
@@ -135,3 +134,21 @@ $("resolve").onclick = async () => {
     log({ aksi: "resolveVote", status: rc.status, tx: hash });
   } catch (e) { log("Error: " + (e.shortMessage || e.message)); }
 };
+
+// ---- Provider: wallet bawaan browser, atau WalletConnect sebagai cadangan ----
+let P = window.ethereum || null;
+function prov() { if (!P) throw new Error("Wallet belum terhubung"); return P; }
+async function ensureProv() {
+  if (P) return;
+  log("Membuka WalletConnect...");
+  const { EthereumProvider } = await import("https://esm.sh/@walletconnect/ethereum-provider@2");
+  P = await EthereumProvider.init({
+    projectId: WC_PROJECT_ID,
+    chains: [8453],
+    showQrModal: true,
+    methods: ["eth_sendTransaction", "personal_sign"],
+    metadata: { name: "poidh Smart Wallet", description: "poidh for smart wallets",
+      url: location.origin, icons: [] },
+  });
+  await P.enable();
+}
