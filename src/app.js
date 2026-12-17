@@ -152,3 +152,19 @@ async function ensureProv() {
   });
   await P.enable();
 }
+
+// ---- Status UI setelah connect ----
+function showStatus() {
+  const a = S.account;
+  const st = document.getElementById("status");
+  const btn = document.getElementById("connect");
+  if (!a) { st.textContent = "Belum terhubung"; btn.textContent = "1. Connect wallet"; return; }
+  const tipe = S.kind === "EIP7702" ? "Smart account (EIP-7702)"
+    : S.kind === "EOA" ? "EOA biasa (belum smart account)"
+    : "Contract wallet (tidak bisa jadi issuer)";
+  st.textContent = "Terhubung: " + a.slice(0, 6) + "..." + a.slice(-4) + "\nTipe: " + tipe;
+  st.style.whiteSpace = "pre-wrap";
+  btn.textContent = "Terhubung \u2713 (tap untuk ganti)";
+}
+const _c = document.getElementById("connect").onclick;
+document.getElementById("connect").onclick = async () => { await _c(); showStatus(); };
